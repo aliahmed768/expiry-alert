@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expiry Alert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sign up / Log in -->
+  <main id="authView" class="auth">
+    <span class="pill" aria-hidden="true"></span><span class="pill" aria-hidden="true"></span><span class="pill" aria-hidden="true"></span>
+    <section class="intro">
+      <div class="stamp" aria-hidden="true"><span>Use by</span><strong>07 DEC</strong></div>
+      <h1>Expiry Alert</h1>
+      <p>Your medicine stock with every expiry date already filled in. Log in to see what to sell first and what to order next.</p>
+    </section>
+
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabSignup" aria-selected="true">Register shop</button>
+        <button type="button" role="tab" id="tabLogin" aria-selected="false">Log in</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label id="shopField" for="shop">Shop name
+          <input id="shop" maxlength="40" autocomplete="organization">
+        </label>
+        <label for="email">Gmail address
+          <input id="email" type="email" maxlength="59" autocomplete="email" required>
+        </label>
+        <label for="password">Password
+          <input id="password" type="password" maxlength="29" autocomplete="new-password" required>
+        </label>
+        <p class="hint">Password: up to 29 characters, no spaces.</p>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <button type="submit" id="submitBtn" class="primary">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- After login -->
+  <main id="appView" class="app" hidden>
+    <header class="topbar">
+      <div><h2 id="shopName"></h2><p id="shopEmail" class="sub"></p></div>
+      <button type="button" id="logoutBtn" class="ghost">Log out</button>
+    </header>
+
+    <nav class="nav" role="tablist" aria-label="Pages">
+      <button type="button" data-view="stock" aria-selected="true">My stock</button>
+      <button type="button" data-view="soon" aria-selected="false">Expiring soon</button>
+      <button type="button" data-view="order" aria-selected="false">Order new stock</button>
+    </nav>
+
+    <section id="view-stock">
+      <div class="summary">
+        <div class="count expired"><strong id="cExpired">0</strong><span>Expired</span></div>
+        <div class="count soon"><strong id="cSoon">0</strong><span>Expire within 90 days</span></div>
+        <div class="count good"><strong id="cGood">0</strong><span>Safe</span></div>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search medicine" aria-label="Search medicine">
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All medicines</option>
+          <option value="expired">Expired</option>
+          <option value="soon">Expiring soon</option>
+          <option value="good">Safe</option>
+        </select>
+      </div>
+      <ul id="stockList" class="list"></ul>
+      <p id="stockEmpty" class="empty" hidden>No medicine matches your search.</p>
+    </section>
+
+    <section id="view-soon" hidden>
+      <p id="soonIntro" class="lead"></p>
+      <ul id="soonList" class="list"></ul>
+      <p id="soonEmpty" class="empty" hidden>Nothing expires in the next 90 days.</p>
+    </section>
+
+    <section id="view-order" hidden>
+      <p class="lead">Upcoming batches from the company. Confirm now and the stock is reserved for your shop.</p>
+      <div id="deals" class="deals"></div>
+      <h3 class="sub-head">Your orders</h3>
+      <ul id="orderList" class="list"></ul>
+      <p id="orderEmpty" class="empty">You haven’t ordered anything yet.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
